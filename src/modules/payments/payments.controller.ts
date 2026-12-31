@@ -170,7 +170,6 @@ export async function createCheckoutSession(req: Request, res: Response) {
   const origin = env.clientUrl.replace(/\/$/, "");
 
   const session = await stripe.checkout.sessions.create({
-    payment_method_types: ["card"],
     customer_email: req.user!.email,
     line_items: [
       {
