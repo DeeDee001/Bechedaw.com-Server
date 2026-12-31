@@ -2,11 +2,11 @@
   "name": "bechedaw.com-server",
   "version": "1.0.0",
   "description": "",
-  "main": "dist/server.js",
+  "main": "dist/src/server.js",
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
-    "start": "node dist/server.js",
+    "start": "node dist/src/server.js",
     "typecheck": "tsc --noEmit",
     "seed": "tsx src/scripts/seed.ts"
   },
@@ -28,7 +28,7 @@
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
-    "jose": "^6.3.1",
+    "jose": "^5.10.0",
     "mongodb": "^8.0.0",
     "stripe": "^23.4.0",
     "zod": "^4.6.7"
