@@ -203,11 +203,9 @@ async function seed() {
     }
   }
 
-  // 3. Seed Listings if empty
+  // 3. Upsert rich demo listings across all categories, cities, and conditions
   const listingsCol = db.collection("listings");
-  const existingListings = await listingsCol.countDocuments({});
-
-  if (existingListings === 0) {
+  {
     const sampleListings = [
       {
         title: "iPhone 13 128GB Midnight - Factory Unlocked",
@@ -435,56 +433,226 @@ async function seed() {
         isFeatured: false,
         views: 12,
       },
+      {
+        title: "Samsung Galaxy S23 256GB Phantom Black (BTRC Verified)",
+        description:
+          "Compact flagship with Snapdragon 8 Gen 2, spotless AMOLED display, and original Spigen case included.",
+        images: [
+          "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&w=900&q=80",
+        ],
+        price: 54000,
+        categoryId: categoryMap.get("Mobile Phones")!,
+        condition: "like-new",
+        location: "Dhaka",
+        sellerId,
+        status: "active",
+        isFeatured: true,
+        views: 205,
+      },
+      {
+        title: "Dell UltraSharp 27-inch 4K USB-C Hub Monitor",
+        description:
+          "Factory-calibrated IPS display with 90W USB-C power delivery, height-adjustable stand, zero dead pixels.",
+        images: [
+          "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=900&q=80",
+        ],
+        price: 38500,
+        categoryId: categoryMap.get("Electronics")!,
+        condition: "refurbished",
+        location: "Chattogram",
+        sellerId,
+        status: "active",
+        isFeatured: false,
+        views: 134,
+      },
+      {
+        title: "Minimalist 3-Seater Linen Sofa - Oatmeal Beige",
+        description:
+          "Removable washable linen covers, solid mahogany legs, comfortable medium-firm cushions from a smoke-free apartment.",
+        images: [
+          "https://images.unsplash.com/photo-1540574163026-643ea20ade25?auto=format&fit=crop&w=900&q=80",
+        ],
+        price: 26500,
+        categoryId: categoryMap.get("Furniture")!,
+        condition: "used",
+        location: "Dhaka",
+        sellerId,
+        status: "active",
+        isFeatured: true,
+        views: 147,
+      },
+      {
+        title: "Xiaomi Mi Air Purifier 4 Compact (HEPA Filter 80%)",
+        description:
+          "Quiet bedroom air purifier with app control and PM2.5 sensor. Ideal for Dhaka dust and allergy relief.",
+        images: [
+          "https://images.unsplash.com/photo-1585771724684-38269d6639fd?auto=format&fit=crop&w=900&q=80",
+        ],
+        price: 8900,
+        categoryId: categoryMap.get("Home Appliances")!,
+        condition: "like-new",
+        location: "Dhaka",
+        sellerId,
+        status: "active",
+        isFeatured: false,
+        views: 76,
+      },
+      {
+        title: "Yamaha F310 Acoustic Guitar with Padded Gig Bag",
+        description:
+          "Great beginner-to-intermediate dreadnought acoustic guitar with freshly strung phosphor bronze strings.",
+        images: [
+          "https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=900&q=80",
+        ],
+        price: 10500,
+        categoryId: categoryMap.get("Electronics")!,
+        condition: "used",
+        location: "Sylhet",
+        sellerId,
+        status: "active",
+        isFeatured: false,
+        views: 68,
+      },
+      {
+        title: "Honda CB Hornet 160R ABS (2022 Model, Dhaka Metro)",
+        description:
+          "Single-owner commuter motorcycle, 14,200 km driven, digital tax token updated through 2027, serviced at authorized Honda center.",
+        images: [
+          "https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=900&q=80",
+        ],
+        price: 145000,
+        categoryId: categoryMap.get("Vehicles")!,
+        condition: "used",
+        location: "Dhaka",
+        sellerId,
+        status: "active",
+        isFeatured: true,
+        views: 312,
+      },
+      {
+        title: "Leather Messenger Laptop Bag (15-inch, Full-Grain)",
+        description:
+          "Brand new handcrafted brown leather satchel with padded 15-inch laptop sleeve and brass buckles.",
+        images: [
+          "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=80",
+        ],
+        price: 4200,
+        categoryId: categoryMap.get("Fashion")!,
+        condition: "new",
+        location: "Rajshahi",
+        sellerId,
+        status: "active",
+        isFeatured: false,
+        views: 49,
+      },
+      {
+        title: "Philips 4.1L Digital Air Fryer (HD9252)",
+        description:
+          "Clean non-stick basket, digital touch presets, used less than 15 times. Saves oil for everyday snacks.",
+        images: [
+          "https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=900&q=80",
+        ],
+        price: 7800,
+        categoryId: categoryMap.get("Home Appliances")!,
+        condition: "like-new",
+        location: "Khulna",
+        sellerId,
+        status: "active",
+        isFeatured: false,
+        views: 61,
+      },
+      {
+        title: "Wooden 4-Tier Ladder Bookshelf - Walnut Finish",
+        description:
+          "Compact vertical bookshelf suitable for apartments and dorm rooms. Easy 10-minute assembly.",
+        images: [
+          "https://images.unsplash.com/photo-1594620302200-9a762244a156?auto=format&fit=crop&w=900&q=80",
+        ],
+        price: 4800,
+        categoryId: categoryMap.get("Furniture")!,
+        condition: "new",
+        location: "Rajshahi",
+        sellerId,
+        status: "active",
+        isFeatured: false,
+        views: 43,
+      },
+      {
+        title: "Google Pixel 7a 128GB Charcoal (Unlocked)",
+        description:
+          "Super clean camera phone with Tensor G2 chip, 92% battery health, and pre-installed tempered glass.",
+        images: [
+          "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=900&q=80",
+        ],
+        price: 25500,
+        categoryId: categoryMap.get("Mobile Phones")!,
+        condition: "refurbished",
+        location: "Chattogram",
+        sellerId,
+        status: "active",
+        isFeatured: false,
+        views: 108,
+      },
     ];
 
-    const insertedListings = await listingsCol.insertMany(
-      sampleListings.map((item, idx) => ({
-        ...item,
-        createdAt: new Date(now.getTime() - idx * 86400000),
-        updatedAt: new Date(now.getTime() - idx * 86400000),
-      }))
-    );
+    let firstListingId: ObjectId | null = null;
+    for (let idx = 0; idx < sampleListings.length; idx++) {
+      const item = sampleListings[idx];
+      const existing = await listingsCol.findOne({ title: item.title });
+      if (!existing) {
+        const inserted = await listingsCol.insertOne({
+          ...item,
+          createdAt: new Date(now.getTime() - idx * 43200000),
+          updatedAt: new Date(now.getTime() - idx * 43200000),
+        });
+        if (idx === 0) firstListingId = inserted.insertedId;
+      } else if (idx === 0) {
+        firstListingId = existing._id;
+      }
+    }
 
-    // 4. Seed one completed delivered order + payment + review for analytics & testimonials
-    const firstListingId = insertedListings.insertedIds[0];
-    const orderResult = await db.collection("orders").insertOne({
-      buyerId,
-      sellerId,
-      listingId: firstListingId,
-      amount: 28500,
-      status: "delivered",
-      paymentStatus: "paid",
-      shippingAddress: {
-        fullName: "Nusrat Jahan",
-        phone: "+8801711000003",
-        address: "House 14, Road 9, Uttara Sector 7",
-        city: "Dhaka",
-        notes: "Call upon arrival",
-      },
-      createdAt: new Date(now.getTime() - 5 * 86400000),
-      updatedAt: new Date(now.getTime() - 2 * 86400000),
-    });
+    // 4. Seed sample delivered order + payment + review if none exist
+    const existingOrders = await db.collection("orders").countDocuments({});
+    if (existingOrders === 0 && firstListingId) {
+      const orderResult = await db.collection("orders").insertOne({
+        buyerId,
+        sellerId,
+        listingId: firstListingId,
+        amount: 28500,
+        status: "delivered",
+        paymentStatus: "paid",
+        shippingAddress: {
+          fullName: "Nusrat Jahan",
+          phone: "+8801711000003",
+          address: "House 14, Road 9, Uttara Sector 7",
+          city: "Dhaka",
+          notes: "Call upon arrival",
+        },
+        createdAt: new Date(now.getTime() - 5 * 86400000),
+        updatedAt: new Date(now.getTime() - 2 * 86400000),
+      });
 
-    await db.collection("payments").insertOne({
-      orderId: orderResult.insertedId,
-      transactionId: "pi_seed_bechedaw_001",
-      amount: 28500,
-      method: "stripe",
-      status: "paid",
-      gatewayResponse: { seeded: true },
-      createdAt: new Date(now.getTime() - 5 * 86400000),
-    });
+      await db.collection("payments").insertOne({
+        orderId: orderResult.insertedId,
+        transactionId: "pi_seed_bechedaw_001",
+        amount: 28500,
+        method: "stripe",
+        status: "paid",
+        gatewayResponse: { seeded: true },
+        createdAt: new Date(now.getTime() - 5 * 86400000),
+      });
 
-    await db.collection("reviews").insertOne({
-      orderId: orderResult.insertedId,
-      reviewerId: buyerId,
-      sellerId,
-      listingId: firstListingId,
-      rating: 5,
-      comment:
-        "Phone arrived in the exact condition described with 89% battery health and original box. Smooth delivery and trustworthy seller.",
-      createdAt: new Date(now.getTime() - 1 * 86400000),
-    });
+      await db.collection("reviews").insertOne({
+        orderId: orderResult.insertedId,
+        reviewerId: buyerId,
+        sellerId,
+        listingId: firstListingId,
+        rating: 5,
+        comment:
+          "Phone arrived in the exact condition described with 89% battery health and original box. Smooth delivery and trustworthy seller.",
+        createdAt: new Date(now.getTime() - 1 * 86400000),
+      });
+    }
   }
 
   console.log("Seed completed successfully!");

@@ -24,6 +24,7 @@ app.use(
       if (!origin) return callback(null, true);
       if (
         env.clientUrls.includes(origin) ||
+        origin === env.betterAuthUrl ||
         origin.startsWith("http://localhost:")
       ) {
         return callback(null, true);
