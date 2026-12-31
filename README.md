@@ -3,8 +3,8 @@
 Backend REST API for **Bechedaw.com**, a verified community buy-and-sell marketplace for pre-owned goods. Built with Express.js, TypeScript, MongoDB (native driver + aggregation pipelines), BetterAuth JWT verification (`jose` JWKS), Stripe Checkout, and Google Gemini AI.
 
 ## Live URL
-- Production API URL: _(Add deployed backend URL after deployment)_
-- Client Web URL: _(Add deployed frontend URL after deployment)_
+- Production API URL: https://bechedaw-com-server-tau.vercel.app
+- Client Web URL: https://bechedaw-com-client-omega.vercel.app
 
 ## Key Features
 - **Modular Architecture**: Separate modules for `users`, `sellerApplications`, `categories`, `listings`, `orders`, `payments`, `reviews`, `analytics`, `assistant`, `messages`, and `admin`.
