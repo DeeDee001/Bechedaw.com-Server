@@ -149,6 +149,34 @@ async function seed() {
   const sellerId = sellerUser ? String(sellerUser._id) : "seed-seller-001";
   const buyerId = buyerUser ? String(buyerUser._id) : "seed-buyer-001";
 
+  // Reassign placeholder seed IDs if accounts were registered on a later seed run
+  if (sellerUser) {
+    await Promise.all([
+      db
+        .collection("listings")
+        .updateMany({ sellerId: "seed-seller-001" }, { $set: { sellerId } }),
+      db
+        .collection("orders")
+        .updateMany({ sellerId: "seed-seller-001" }, { $set: { sellerId } }),
+      db
+        .collection("reviews")
+        .updateMany({ sellerId: "seed-seller-001" }, { $set: { sellerId } }),
+    ]);
+  }
+  if (buyerUser) {
+    await Promise.all([
+      db
+        .collection("orders")
+        .updateMany({ buyerId: "seed-buyer-001" }, { $set: { buyerId } }),
+      db
+        .collection("reviews")
+        .updateMany(
+          { reviewerId: "seed-buyer-001" },
+          { $set: { reviewerId: buyerId } }
+        ),
+    ]);
+  }
+
   // 2. Seed Categories
   const categoriesCol = db.collection("categories");
   const categoryMap = new Map<string, ObjectId>();
