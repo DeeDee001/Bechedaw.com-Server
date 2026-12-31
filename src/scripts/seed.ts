@@ -53,14 +53,26 @@ async function tryRegisterViaBetterAuth(payload: {
   password: string;
   role: string;
 }) {
+  const base = env.betterAuthUrl.replace(/\/+$/, "");
   try {
-    const res = await fetch(`${env.betterAuthUrl}/api/auth/sign-up/email`, {
+    const res = await fetch(`${base}/api/auth/sign-up/email`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        Origin: base,
+      },
       body: JSON.stringify(payload),
     });
+    if (!res.ok) {
+      const errText = await res.text().catch(() => "");
+      console.warn(`BetterAuth signup HTTP ${res.status} for ${payload.email}: ${errText}`);
+    }
     return res.ok;
-  } catch {
+  } catch (err) {
+    console.warn(
+      `Cannot reach ${base} for ${payload.email}:`,
+      err instanceof Error ? err.message : err
+    );
     return false;
   }
 }
