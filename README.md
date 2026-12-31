@@ -26,7 +26,7 @@ Keep `.env` out of version control and configure these keys before running:
 - `STRIPE_SECRET_KEY` (Stripe secret key `sk_test_...`)
 - `STRIPE_WEBHOOK_SECRET` (Stripe webhook signing secret `whsec_...`)
 - `GEMINI_API_KEY` (Google Gemini API key)
-- `GEMINI_MODEL` (e.g. `gemini-2.5-flash`)
+- `GEMINI_MODEL` (e.g. `gemini-3.5-flash-lite`)
 
 ## Test Credentials (After Seeding)
 | Role | Email | Password |

@@ -158,14 +158,38 @@ ${JSON.stringify(safeListings)}`;
 
   try {
     const ai = new GoogleGenAI({ apiKey: env.geminiApiKey });
-    const response = await ai.models.generateContent({
-      model: env.geminiModel,
-      contents: prompt,
-      config: {
-        systemInstruction,
-        temperature: 0.3,
-      },
-    });
+    const candidateModels = Array.from(
+      new Set([env.geminiModel, "gemini-3.5-flash-lite"].filter(Boolean))
+    );
+
+    let response: Awaited<ReturnType<typeof ai.models.generateContent>> | null = null;
+    let lastError: unknown = null;
+
+    for (const modelName of candidateModels) {
+      try {
+        response = await ai.models.generateContent({
+          model: modelName,
+          contents: prompt,
+          config: {
+            systemInstruction,
+            temperature: 0.3,
+          },
+        });
+        break;
+      } catch (err) {
+        lastError = err;
+        const msg = err instanceof Error ? err.message : "";
+        const status = (err as { status?: number })?.status;
+        if (status === 404 || msg.includes("404") || msg.includes("no longer available")) {
+          continue;
+        }
+        throw err;
+      }
+    }
+
+    if (!response) {
+      throw lastError || new Error("No available Gemini model succeeded");
+    }
 
     const replyText =
       response.text ||
